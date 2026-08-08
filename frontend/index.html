@@ -1,0 +1,849 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Customer Churn Intelligence</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Background Effects -->
+    <div class="background-glow glow-left"></div>
+    <div class="background-glow glow-right"></div>
+
+    <main class="container">
+
+        <!-- ==================== HEADER ==================== -->
+
+        <header class="header">
+
+            <div class="eyebrow">
+                <span class="status-dot"></span>
+                AI-POWERED CUSTOMER INTELLIGENCE
+            </div>
+
+            <h1>
+                Customer
+                <span>Churn Prediction</span>
+            </h1>
+
+            <p class="subtitle">
+                Predict customer churn probability and identify
+                high-risk customers using machine learning.
+            </p>
+
+            <div class="feature-pills">
+
+                <div class="feature-pill">
+                    <span>✦</span>
+                    Machine Learning
+                </div>
+
+                <div class="feature-pill">
+                    <span>◉</span>
+                    Risk Analysis
+                </div>
+
+                <div class="feature-pill">
+                    <span>⚡</span>
+                    Instant Prediction
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <!-- ==================== CUSTOMER FORM ==================== -->
+
+        <section class="card form-card">
+
+            <div class="card-header">
+
+                <div class="card-icon">
+                    ◈
+                </div>
+
+                <div>
+                    <h2>Customer Information</h2>
+
+                    <p>
+                        Enter the customer's profile, services,
+                        contract and billing information.
+                    </p>
+                </div>
+
+            </div>
+
+
+            <form id="predictionForm">
+
+
+                <!-- ==================== PROFILE ==================== -->
+
+                <div class="section-title">
+
+                    <div class="section-number">
+                        01
+                    </div>
+
+                    <div>
+                        <strong>Customer Profile</strong>
+
+                        <small>
+                            Basic customer information
+                        </small>
+                    </div>
+
+                </div>
+
+
+                <div class="form-grid">
+
+                    <!-- Gender -->
+
+                    <div class="form-group">
+
+                        <label for="gender">
+                            Gender
+                        </label>
+
+                        <select id="gender" required>
+
+                            <option value="Female">
+                                Female
+                            </option>
+
+                            <option value="Male">
+                                Male
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <!-- Senior Citizen -->
+
+                    <div class="form-group">
+
+                        <label for="seniorCitizen">
+                            Senior Citizen
+                        </label>
+
+                        <select id="seniorCitizen" required>
+
+                            <option value="0">
+                                No
+                            </option>
+
+                            <option value="1">
+                                Yes
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <!-- Partner -->
+
+                    <div class="form-group">
+
+                        <label for="partner">
+                            Partner
+                        </label>
+
+                        <select id="partner" required>
+
+                            <option value="Yes">
+                                Yes
+                            </option>
+
+                            <option value="No">
+                                No
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <!-- Dependents -->
+
+                    <div class="form-group">
+
+                        <label for="dependents">
+                            Dependents
+                        </label>
+
+                        <select id="dependents" required>
+
+                            <option value="No">
+                                No
+                            </option>
+
+                            <option value="Yes">
+                                Yes
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <!-- Tenure -->
+
+                    <div class="form-group">
+
+                        <label for="tenure">
+                            Tenure
+                            <span>(Months)</span>
+                        </label>
+
+                        <input
+                            type="number"
+                            id="tenure"
+                            min="0"
+                            placeholder="e.g. 12"
+                            required
+                        >
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- ==================== SERVICES ==================== -->
+
+                <div class="section-title">
+
+                    <div class="section-number">
+                        02
+                    </div>
+
+                    <div>
+                        <strong>Services</strong>
+
+                        <small>
+                            Subscribed services and support
+                        </small>
+                    </div>
+
+                </div>
+
+
+                <div class="form-grid">
+
+
+                    <!-- Phone Service -->
+
+                    <div class="form-group">
+
+                        <label for="phoneService">
+                            Phone Service
+                        </label>
+
+                        <select id="phoneService" required>
+
+                            <option value="Yes">
+                                Yes
+                            </option>
+
+                            <option value="No">
+                                No
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <!-- Multiple Lines -->
+
+                    <div class="form-group">
+
+                        <label for="multipleLines">
+                            Multiple Lines
+                        </label>
+
+                        <select id="multipleLines" required>
+
+                            <option value="No">
+                                No
+                            </option>
+
+                            <option value="Yes">
+                                Yes
+                            </option>
+
+                            <option value="No phone service">
+                                No phone service
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <!-- Internet Service -->
+
+                    <div class="form-group">
+
+                        <label for="internetService">
+                            Internet Service
+                        </label>
+
+                        <select id="internetService" required>
+
+                            <option value="Fiber optic">
+                                Fiber optic
+                            </option>
+
+                            <option value="DSL">
+                                DSL
+                            </option>
+
+                            <option value="No">
+                                No
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <!-- Online Security -->
+
+                    <div class="form-group">
+
+                        <label for="onlineSecurity">
+                            Online Security
+                        </label>
+
+                        <select id="onlineSecurity" required>
+
+                            <option value="No">
+                                No
+                            </option>
+
+                            <option value="Yes">
+                                Yes
+                            </option>
+
+                            <option value="No internet service">
+                                No internet service
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <!-- Online Backup -->
+
+                    <div class="form-group">
+
+                        <label for="onlineBackup">
+                            Online Backup
+                        </label>
+
+                        <select id="onlineBackup" required>
+
+                            <option value="No">
+                                No
+                            </option>
+
+                            <option value="Yes">
+                                Yes
+                            </option>
+
+                            <option value="No internet service">
+                                No internet service
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <!-- Device Protection -->
+
+                    <div class="form-group">
+
+                        <label for="deviceProtection">
+                            Device Protection
+                        </label>
+
+                        <select id="deviceProtection" required>
+
+                            <option value="No">
+                                No
+                            </option>
+
+                            <option value="Yes">
+                                Yes
+                            </option>
+
+                            <option value="No internet service">
+                                No internet service
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <!-- Tech Support -->
+
+                    <div class="form-group">
+
+                        <label for="techSupport">
+                            Tech Support
+                        </label>
+
+                        <select id="techSupport" required>
+
+                            <option value="No">
+                                No
+                            </option>
+
+                            <option value="Yes">
+                                Yes
+                            </option>
+
+                            <option value="No internet service">
+                                No internet service
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <!-- Streaming TV -->
+
+                    <div class="form-group">
+
+                        <label for="streamingTV">
+                            Streaming TV
+                        </label>
+
+                        <select id="streamingTV" required>
+
+                            <option value="Yes">
+                                Yes
+                            </option>
+
+                            <option value="No">
+                                No
+                            </option>
+
+                            <option value="No internet service">
+                                No internet service
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <!-- Streaming Movies -->
+
+                    <div class="form-group">
+
+                        <label for="streamingMovies">
+                            Streaming Movies
+                        </label>
+
+                        <select id="streamingMovies" required>
+
+                            <option value="Yes">
+                                Yes
+                            </option>
+
+                            <option value="No">
+                                No
+                            </option>
+
+                            <option value="No internet service">
+                                No internet service
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- ==================== BILLING ==================== -->
+
+                <div class="section-title">
+
+                    <div class="section-number">
+                        03
+                    </div>
+
+                    <div>
+                        <strong>Contract &amp; Billing</strong>
+
+                        <small>
+                            Plan and payment information
+                        </small>
+                    </div>
+
+                </div>
+
+
+                <div class="form-grid">
+
+
+                    <!-- Contract -->
+
+                    <div class="form-group">
+
+                        <label for="contract">
+                            Contract
+                        </label>
+
+                        <select id="contract" required>
+
+                            <option value="Month-to-month">
+                                Month-to-month
+                            </option>
+
+                            <option value="One year">
+                                One year
+                            </option>
+
+                            <option value="Two year">
+                                Two year
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <!-- Paperless Billing -->
+
+                    <div class="form-group">
+
+                        <label for="paperlessBilling">
+                            Paperless Billing
+                        </label>
+
+                        <select id="paperlessBilling" required>
+
+                            <option value="Yes">
+                                Yes
+                            </option>
+
+                            <option value="No">
+                                No
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <!-- Payment Method -->
+
+                    <div class="form-group">
+
+                        <label for="paymentMethod">
+                            Payment Method
+                        </label>
+
+                        <select id="paymentMethod" required>
+
+                            <option value="Electronic check">
+                                Electronic check
+                            </option>
+
+                            <option value="Mailed check">
+                                Mailed check
+                            </option>
+
+                            <option value="Bank transfer (automatic)">
+                                Bank transfer (automatic)
+                            </option>
+
+                            <option value="Credit card (automatic)">
+                                Credit card (automatic)
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <!-- Monthly Charges -->
+
+                    <div class="form-group">
+
+                        <label for="monthlyCharges">
+                            Monthly Charges
+                        </label>
+
+                        <input
+                            type="number"
+                            id="monthlyCharges"
+                            min="0"
+                            step="0.01"
+                            placeholder="e.g. 85.50"
+                            required
+                        >
+
+                    </div>
+
+
+                    <!-- Total Charges -->
+
+                    <div class="form-group">
+
+                        <label for="totalCharges">
+                            Total Charges
+                        </label>
+
+                        <input
+                            type="number"
+                            id="totalCharges"
+                            min="0"
+                            step="0.01"
+                            placeholder="e.g. 1026.00"
+                            required
+                        >
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- ==================== PREDICT BUTTON ==================== -->
+
+                <button
+                    type="submit"
+                    id="predictButton"
+                >
+
+                    <span class="button-icon">
+                        ✦
+                    </span>
+
+                    <span class="button-text">
+                        Predict Customer Churn
+                    </span>
+
+                    <span class="button-arrow">
+                        →
+                    </span>
+
+                </button>
+
+
+                <p class="form-note">
+                    Customer data is processed through the connected
+                    machine learning prediction API.
+                </p>
+
+            </form>
+
+        </section>
+
+
+
+        <!-- ==================== LOADING ==================== -->
+
+        <div
+            id="loading"
+            class="loading hidden"
+        >
+
+            <div class="loader"></div>
+
+            <div>
+
+                <strong>
+                    Analyzing customer profile
+                </strong>
+
+                <p>
+                    Running machine learning prediction...
+                </p>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- ==================== RESULT ==================== -->
+
+        <section
+            id="resultCard"
+            class="result-card hidden"
+        >
+
+            <div class="result-header">
+
+                <div>
+
+                    <span class="result-eyebrow">
+                        PREDICTION COMPLETE
+                    </span>
+
+                    <h2>
+                        Prediction Result
+                    </h2>
+
+                    <p>
+                        Model-generated churn assessment for this customer.
+                    </p>
+
+                </div>
+
+
+                <div class="success-icon">
+                    ✓
+                </div>
+
+            </div>
+
+
+            <div class="result-content">
+
+
+                <!-- Probability -->
+
+                <div class="probability-section">
+
+                    <div
+                        class="probability-ring"
+                        id="probabilityRing"
+                    >
+
+                        <div class="ring-inner">
+
+                            <strong id="probability">
+                                0%
+                            </strong>
+
+                            <span>
+                                churn probability
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- Result Cards -->
+
+                <div class="result-grid">
+
+
+                    <div class="result-item">
+
+                        <span class="result-label">
+                            Prediction
+                        </span>
+
+                        <strong id="prediction">
+                        </strong>
+
+                    </div>
+
+
+                    <div class="result-item">
+
+                        <span class="result-label">
+                            Churn Probability
+                        </span>
+
+                        <strong id="probabilityText">
+                        </strong>
+
+                    </div>
+
+
+                    <div class="result-item">
+
+                        <span class="result-label">
+                            Risk Level
+                        </span>
+
+                        <strong id="riskLevel">
+                        </strong>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="result-note">
+
+                <span>●</span>
+
+                This assessment can help identify customers
+                who may benefit from targeted retention actions.
+
+            </div>
+
+            <div class="result-actions">
+    <button type="button" id="newPredictionBtn" class="secondary-btn">
+        ↻ New Prediction
+    </button>
+</div>
+
+        </section>
+
+
+
+        <!-- ==================== ERROR ==================== -->
+
+        <div
+            id="errorMessage"
+            class="error-message hidden"
+        >
+        </div>
+
+
+
+        <!-- ==================== FOOTER ==================== -->
+
+        <footer>
+
+            <strong>
+                Customer Churn Intelligence
+            </strong>
+
+            <p>
+                Powered by Machine Learning &amp; FastAPI
+            </p>
+
+        </footer>
+
+    </main>
+
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
